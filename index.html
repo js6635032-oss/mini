@@ -306,22 +306,61 @@ footer {
 </section>
 
 
+
 <!-- RECUERDOS -->
 <section id="recuerdos" class="pantalla">
     <div class="contenedor">
-        <h1>📸 Nuestros recuerdos</h1>
+        <h1>📸 NUESTROS RECUERDOS</h1>
 
-        <div class="tarjeta">
-            <p>Un recuerdo especial que quiero guardar siempre. ❤️</p>
+        <p>
+            Cada fotografía guarda un pedacito
+            de nuestra historia. ❤️
+        </p>
 
-            <img
-                src="fotom.jpg.jpeg"
-                alt="Un recuerdo especial"
-                class="foto"
-            >
+        <div class="galeria">
 
-            <p>Cada recuerdo contigo tiene algo especial. 💗</p>
+            <div class="foto-card">
+                <img src="recuerdo1.jpeg"
+                     alt="Nuestro recuerdo 1"
+                     onclick="abrirFoto(this.src)">
+                <p>Un momento especial ❤️</p>
+            </div>
+
+            <div class="foto-card">
+                <img src="recuerdo2.jpeg"
+                     alt="Nuestro recuerdo 2"
+                     onclick="abrirFoto(this.src)">
+                <p>Tu sonrisa favorita 💗</p>
+            </div>
+
+            <div class="foto-card">
+                <img src="recuerdo3.jpeg"
+                     alt="Nuestro recuerdo 3"
+                     onclick="abrirFoto(this.src)">
+                <p>Momentos que no se olvidan 🥰</p>
+            </div>
+
+            <div class="foto-card">
+                <img src="recuerdo4.jpeg"
+                     alt="Nuestro recuerdo 4"
+                     onclick="abrirFoto(this.src)">
+                <p>Contigo todo es especial ❤️</p>
+            </div>
+
+            <div class="foto-card">
+                <img src="recuerdo5.jpeg"
+                     alt="Nuestro recuerdo 5"
+                     onclick="abrirFoto(this.src)">
+                <p>De tu mano, siempre 💍</p>
+            </div>
+
         </div>
+
+        <p class="frase-galeria">
+            "No son solamente fotografías,
+            son momentos que quiero conservar
+            contigo para siempre". ❤️
+        </p>
 
         <button onclick="volver()">VOLVER AL MENÚ</button>
     </div>
