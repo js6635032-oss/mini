@@ -1,251 +1,436 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi Reyna ❤️</title>
 
-    <title>Para mi amor ❤️</title>
+<style>
+* {
+    box-sizing: border-box;
+}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    text-align: center;
+    background: linear-gradient(135deg, #160711, #590d2e, #210b19);
+    overflow-x: hidden;
+}
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+h1 {
+    color: #ff80ad;
+    text-shadow: 0 0 15px #ff2e75;
+}
 
-            overflow-x: hidden;
-            overflow-y: auto;
+h2 {
+    color: #ff9fc2;
+}
 
-            background: linear-gradient(
-                135deg,
-                #180000,
-                #5c0000,
-                #a00000,
-                #220000
-            );
+p {
+    line-height: 1.8;
+}
 
-            font-family: Arial, sans-serif;
-            color: white;
-        }
+.pantalla {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 18px;
+    animation: aparecer 0.6s ease;
+}
 
-        .contenedor {
-            text-align: center;
-            z-index: 10;
-            padding: 20px;
-            max-width: 900px;
-            width: 100%;
-        }
+.activa {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
 
-        /* CORAZÓN PRINCIPAL */
-        .corazon {
-            font-size: 180px;
-            animation: latido 1.2s infinite;
-            filter: drop-shadow(0 0 30px #ff0000);
-        }
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
 
-        /* TÍTULO */
-        h1 {
-            font-size: 50px;
-            margin-top: 20px;
-            animation: aparecer 2s ease-in-out;
-            text-shadow: 0 0 20px #ff0000;
-        }
+.corazon {
+    font-size: 85px;
+    animation: latir 1s infinite;
+    filter: drop-shadow(0 0 15px #ff174f);
+}
 
-        /* TEXTO */
-        p {
-            font-size: 24px;
-            line-height: 1.6;
-            margin-top: 15px;
-            animation: aparecer 3s ease-in-out;
-            white-space: pre-line;
-        }
+@keyframes latir {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+}
 
-        /* ANIMACIÓN DEL CORAZÓN */
-        @keyframes latido {
-            0% {
-                transform: scale(1);
-            }
+input {
+    width: 100%;
+    max-width: 320px;
+    padding: 14px;
+    margin: 8px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    text-align: center;
+}
 
-            25% {
-                transform: scale(1.15);
-            }
+button {
+    background: linear-gradient(135deg, #ff1760, #a50042);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 22px;
+    margin: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px #ff176077;
+    transition: 0.3s;
+}
 
-            50% {
-                transform: scale(1);
-            }
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 22px #ff1760;
+}
 
-            75% {
-                transform: scale(1.15);
-            }
+.contenedor {
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+}
 
-            100% {
-                transform: scale(1);
-            }
-        }
+.menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin-top: 20px;
+}
 
-        /* ANIMACIÓN DEL TEXTO */
-        @keyframes aparecer {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
+.opcion {
+    background: #52142f;
+    border: 1px solid #ff80ad55;
+    border-radius: 16px;
+    padding: 22px 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
 
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+.opcion:hover {
+    background: #8c174a;
+    transform: translateY(-4px);
+}
 
-        /* CORAZONES FLOTANTES */
-        .corazon-flotante {
-            position: absolute;
-            bottom: -50px;
-            font-size: 30px;
-            animation: flotar linear infinite;
-            z-index: 1;
-        }
+.opcion span {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
 
-        @keyframes flotar {
-            0% {
-                transform: translateY(0) rotate(0deg);
-                opacity: 0;
-            }
+.tarjeta {
+    background: #48132d;
+    border: 1px solid #ff80ad66;
+    border-radius: 18px;
+    padding: 22px;
+    margin: 15px auto;
+    width: 100%;
+    max-width: 550px;
+    box-shadow: 0 0 20px #0005;
+}
 
-            20% {
-                opacity: 1;
-            }
+.foto {
+    width: 280px;
+    max-width: 90%;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0 0 25px #ff1760aa;
+}
 
-            100% {
-                transform: translateY(-110vh) rotate(360deg);
-                opacity: 0;
-            }
-        }
+#mensajeError {
+    color: #ffb3c9;
+    min-height: 24px;
+}
 
-        /* FOTO */
-        .foto-final {
-            display: flex;
-            justify-content: center;
-            margin-top: 35px;
-            padding-bottom: 40px;
-        }
+.flotante {
+    position: fixed;
+    bottom: -30px;
+    animation: subir 7s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
 
-        .foto-final img {
-            width: 280px;
-            max-width: 90%;
-            border-radius: 20px;
-            box-shadow: 0 0 25px rgba(255, 0, 50, 0.7);
-            animation: aparecer 4s ease-in-out;
-        }
+@keyframes subir {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
 
-        /* CELULARES */
-        @media (max-width: 600px) {
+footer {
+    color: #ffb3ce;
+    margin-top: 30px;
+    font-size: 13px;
+}
 
-            .contenedor {
-                padding: 15px;
-            }
-
-            .corazon {
-                font-size: 130px;
-            }
-
-            h1 {
-                font-size: 38px;
-            }
-
-            p {
-                font-size: 20px;
-                line-height: 1.5;
-            }
-
-            .foto-final img {
-                width: 280px;
-                max-width: 90%;
-            }
-        }
-    </style>
+@media(max-width: 400px) {
+    .menu {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- CORAZONES FLOTANDO -->
-
-    <div class="corazon-flotante"
-         style="left: 10%; animation-duration: 7s;">
-        ❤️
-    </div>
-
-    <div class="corazon-flotante"
-         style="left: 25%; animation-duration: 9s;">
-        ❤️
-    </div>
-
-    <div class="corazon-flotante"
-         style="left: 40%; animation-duration: 6s;">
-        ❤️
-    </div>
-
-    <div class="corazon-flotante"
-         style="left: 55%; animation-duration: 8s;">
-        ❤️
-    </div>
-
-    <div class="corazon-flotante"
-         style="left: 70%; animation-duration: 10s;">
-        ❤️
-    </div>
-
-    <div class="corazon-flotante"
-         style="left: 85%; animation-duration: 7s;">
-        ❤️
-    </div>
-
-
-    <!-- MENSAJE PRINCIPAL -->
-
+<!-- PANTALLA DE INGRESO -->
+<section id="login" class="pantalla activa">
     <div class="contenedor">
+        <div class="corazon">❤️</div>
+        <h1>BIENVENIDA, MI REYNA</h1>
+        <p>Este pequeño mundo fue creado especialmente para ti.</p>
 
-        <!-- CORAZÓN GRANDE -->
+        <div class="tarjeta">
+            <h2>Inicia sesión 💗</h2>
 
-        <div class="corazon">
-            ❤️
+            <input
+                type="text"
+                id="usuario"
+                placeholder="Escribe tu usuario"
+                autocomplete="off"
+            >
+
+            <input
+                type="password"
+                id="contrasena"
+                placeholder="Escribe tu contraseña"
+            >
+
+            <br>
+            <button onclick="iniciarSesion()">ENTRAR ❤️</button>
+
+            <p id="mensajeError"></p>
         </div>
 
-
-        <!-- TÍTULO -->
-
-        <h1>
-            TE AMO, MI AMOR
-        </h1>
-
-
-        <!-- MENSAJE -->
-
-        <p>
-Quiero que sepas que eres una persona muy especial para mí. ❤️ Cada momento contigo se convierte en un recuerdo que guardo con mucho cariño. Gracias por estar en mi vida, por hacerme sonreír y por darle un toque especial a mis días.
-
-Espero que cuando veas este pequeño detalle recuerdes cuánto te quiero y cuánto te amo, mi chiquita preciosa. ❤️ Apenas llevamos un mes de novios, pero siento que esto es para toda la vida. Te amo y siempre te amaré, a pesar de las dificultades y de todo lo que pueda pasar.
-
-Mi REYNA, gracias por existir y por darle tanta felicidad a mi vida. Gracias por cada sonrisa, cada momento y cada recuerdo que estamos construyendo juntos.
-
-TE AMO CON TODO MI CORAZÓN. ❤️
-
-// ATT. Tu Novio ❤️
-        </p>
-
-
-        <!-- FOTO -->
-
-        <div class="foto-final">
-            <img src="./fotom.jpg.jpeg" alt="Un recuerdo especial">
-        </div>
-
+        <p>Una sorpresa muy especial te está esperando...</p>
     </div>
+</section>
+
+<!-- MENU PRINCIPAL -->
+<section id="inicio" class="pantalla">
+    <div class="contenedor">
+        <div class="corazon">❤️</div>
+        <h1>PARA MI REYNA</h1>
+        <p>Bienvenida a nuestro pequeño mundo de amor.</p>
+
+        <div class="menu">
+            <div class="opcion" onclick="mostrar('carta')">
+                <span>💌</span>
+                Una carta para ti
+            </div>
+
+            <div class="opcion" onclick="mostrar('recuerdos')">
+                <span>📸</span>
+                Nuestros recuerdos
+            </div>
+
+            <div class="opcion" onclick="mostrar('razones')">
+                <span>❤️</span>
+                ¿Por qué te amo?
+            </div>
+
+            <div class="opcion" onclick="mostrar('sorpresa')">
+                <span>🎁</span>
+                Una sorpresa
+            </div>
+
+            <div class="opcion" onclick="mostrar('futuro')">
+                <span>🌙</span>
+                Nuestro futuro
+            </div>
+        </div>
+
+        <footer>Hecho con mucho cariño ❤️</footer>
+    </div>
+</section>
+
+<!-- CARTA -->
+<section id="carta" class="pantalla">
+    <div class="contenedor">
+        <h1>💌 Una carta para ti</h1>
+
+        <div class="tarjeta">
+            <p>
+                Mi REYNA preciosa: ❤️
+                <br><br>
+                Quiero que sepas que eres una persona muy especial
+                para mí. Cada momento contigo se convierte en un
+                recuerdo que guardo con mucho cariño.
+                <br><br>
+                Gracias por estar en mi vida, por hacerme sonreír
+                y por darle un toque especial a mis días.
+                <br><br>
+                Apenas llevamos un mes de novios, pero me hace
+                mucha ilusión todo lo que estamos construyendo.
+                Espero que sigamos compartiendo momentos,
+                sonrisas y muchos recuerdos.
+                <br><br>
+                TE AMO CON TODO MI CORAZÓN. ❤️
+                <br><br>
+                ATT. Tu Novio ❤️
+            </p>
+        </div>
+
+        <button onclick="volver()">VOLVER AL MENÚ</button>
+    </div>
+</section>
+
+<!-- RECUERDOS -->
+<section id="recuerdos" class="pantalla">
+    <div class="contenedor">
+        <h1>📸 Nuestros recuerdos</h1>
+
+        <div class="tarjeta">
+            <p>Un recuerdo especial que quiero guardar siempre. ❤️</p>
+
+            <img
+                src="fotom.jpg.jpeg"
+                alt="Un recuerdo especial"
+                class="foto"
+            >
+
+            <p>Cada recuerdo contigo tiene algo especial. 💗</p>
+        </div>
+
+        <button onclick="volver()">VOLVER AL MENÚ</button>
+    </div>
+</section>
+
+<!-- RAZONES -->
+<section id="razones" class="pantalla">
+    <div class="contenedor">
+        <h1>❤️ ¿Por qué te amo?</h1>
+
+        <div class="tarjeta">
+            <h2 id="razon">Presiona el botón para descubrirlo.</h2>
+        </div>
+
+        <button onclick="nuevaRazon()">DESCUBRIR OTRA RAZÓN 💗</button>
+        <br>
+        <button onclick="volver()">VOLVER AL MENÚ</button>
+    </div>
+</section>
+
+<!-- SORPRESA -->
+<section id="sorpresa" class="pantalla">
+    <div class="contenedor">
+        <h1>🎁 Una sorpresa para ti</h1>
+
+        <div class="corazon">❤️</div>
+
+        <div class="tarjeta">
+            <h2 id="sorpresaTexto">Tengo algo que decirte...</h2>
+            <button onclick="revelarSorpresa()">ABRIR MI REGALO 💝</button>
+        </div>
+
+        <button onclick="volver()">VOLVER AL MENÚ</button>
+    </div>
+</section>
+
+<!-- FUTURO -->
+<section id="futuro" class="pantalla">
+    <div class="contenedor">
+        <h1>🌙 Nuestro futuro</h1>
+
+        <div class="tarjeta">
+            <h2>Muchos momentos por vivir ❤️</h2>
+
+            <p>
+                Quiero que sigamos construyendo recuerdos,
+                cumpliendo sueños y apoyándonos en cada paso.
+                <br><br>
+                Que nunca nos falten las sonrisas, la paciencia,
+                el cariño y las ganas de seguir creciendo juntos.
+                <br><br>
+                Lo más bonito todavía está por venir. ❤️
+            </p>
+        </div>
+
+        <button onclick="volver()">VOLVER AL MENÚ</button>
+    </div>
+</section>
+
+<script>
+function iniciarSesion() {
+    const usuario = document.getElementById("usuario").value.trim();
+    const contrasena = document.getElementById("contrasena").value;
+
+    if (usuario === "PIERI" && contrasena === "21/08/2026") {
+        mostrar("inicio");
+    } else {
+        document.getElementById("mensajeError").textContent =
+            "Usuario o contraseña incorrectos. Inténtalo otra vez. ❤️";
+    }
+}
+
+function mostrar(id) {
+    document.querySelectorAll(".pantalla").forEach(pantalla => {
+        pantalla.classList.remove("activa");
+    });
+
+    document.getElementById(id).classList.add("activa");
+    window.scrollTo(0, 0);
+}
+
+function volver() {
+    mostrar("inicio");
+}
+
+const razones = [
+    "Porque tu sonrisa alegra mis días. ❤️",
+    "Porque eres una persona muy especial.",
+    "Porque contigo los momentos sencillos son bonitos.",
+    "Porque me encanta compartir tiempo contigo.",
+    "Porque me haces sentir afortunado de tenerte en mi vida.",
+    "Porque cada día descubro algo bonito de ti.",
+    "Porque quiero seguir creando recuerdos contigo.",
+    "Simplemente porque eres tú, mi REYNA. 💗"
+];
+
+function nuevaRazon() {
+    const numero = Math.floor(Math.random() * razones.length);
+    document.getElementById("razon").textContent = razones[numero];
+}
+
+function revelarSorpresa() {
+    document.getElementById("sorpresaTexto").innerHTML =
+        "¡MI REGALO ERES TÚ! ❤️<br><br>" +
+        "Gracias por llegar a mi vida y hacerla más bonita. " +
+        "TE AMO, MI REYNA. 💗";
+}
+
+// Corazones flotantes
+function crearCorazon() {
+    const corazon = document.createElement("div");
+    corazon.className = "flotante";
+    corazon.textContent = "❤️";
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.body.appendChild(corazon);
+
+    setTimeout(() => corazon.remove(), 7000);
+}
+
+setInterval(crearCorazon, 900);
+
+// Permitir iniciar sesión con Enter
+document.getElementById("contrasena").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        iniciarSesion();
+    }
+});
+</script>
 
 </body>
 </html>
+
